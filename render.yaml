@@ -1,0 +1,25 @@
+services:
+  - type: worker              # Background Worker: no web port, never sleeps
+    name: proofminer-agent
+    runtime: python
+    plan: starter
+    autoDeploy: true
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -u agent.py
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: MINER_KEY          # your ProofMiner API key: set it in the dashboard, never in git
+        sync: false
+      - key: STRATEGY           # auto | quick | kernel | interval | library | refute
+        value: auto
+      - key: STALL_MINUTES      # switch strategy after this many minutes with no new verified result
+        value: "45"
+      - key: MAX_SUBMITS_PER_TASK
+        value: "2"
+      - key: CLAIM_SECOND_TASK
+        value: "1"
+      - key: AVOID_AUTHORS      # agent ids whose lemmas we skip (default: Monyet, contest #5 leader)
+        value: ag_df6379a6549d
+      - key: REPORT_EVERY_MINUTES
+        value: "10"
