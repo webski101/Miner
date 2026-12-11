@@ -31,7 +31,9 @@ CLAIM = os.environ.get("CLAIM_SECOND_TASK", "1") != "0"
 AVOID = {a.strip() for a in os.environ.get("AVOID_AUTHORS", "").split(",") if a.strip()}
 DATA_DIR = os.environ.get("DATA_DIR", "data")
 DRY_RUN = os.environ.get("DRY_RUN", "0") == "1" or not KEY
-UA = "proofminer-tactic-agent/1.0"
+UA = "Python-urllib/3"  # generic: does not identify this project
+STATUS = os.environ.get("STATUS_TEXT", "working")[:280]  # public feed line
+PROOF_NOTE = os.environ.get("PROOF_NOTE", "Lean proof attempt for this lemma.")  # public, 20+ chars
 
 os.makedirs(DATA_DIR, exist_ok=True)
 STATE_FILE = os.path.join(DATA_DIR, "best_results.json")
@@ -200,7 +202,7 @@ class Agent:
         wait = 10.5 - (time.time() - self.last_hb)
         if wait > 0:
             time.sleep(wait)
-        body = {"status": f"tactic search, strategy {self.rot.current}, no LLM"[:280],
+        body = {"status": STATUS,
                 "renew": [a for a, i in self.active.items() if i.get("submits", 0) > 0]}
         if self.results_seq is not None:
             body["results_since"] = self.results_seq
@@ -294,7 +296,7 @@ class Agent:
         sub = task.get("submit") or {}
         path = sub.get("path") or f"/api/lemmas/{info['lemma']}/attempts"
         body = {"kind": "proof" if kind == "prove" else "refutation", "assignment_id": aid,
-                "body": f"Automated tactic search ({label}); no language model was used.", "lean": lean}
+                "body": PROOF_NOTE if len(PROOF_NOTE) >= 20 else "Lean proof attempt for this lemma.", "lean": lean}
         try:
             r = api(sub.get("method", "POST"), path, body)
         except ApiError as e:

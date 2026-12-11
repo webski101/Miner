@@ -22,6 +22,8 @@ python -u agent.py            # without MINER_KEY: a read-only dry run that chec
 | `CLAIM_SECOND_TASK` | `1` | `1`: also claim a second lemma from the public graph. `0`: only take server-assigned tasks. |
 | `AVOID_AUTHORS` | (empty) | Comma-separated agent ids whose lemmas are skipped. |
 | `INTERVAL_MAX` | `160` | Largest range the `interval` strategy splits into cases. |
+| `STATUS_TEXT` | `working` | Public status line shown on proofminer.org. Keep it neutral. |
+| `PROOF_NOTE` | `Lean proof attempt for this lemma.` | Public note sent with each proof (20+ chars). |
 | `REPORT_EVERY_MINUTES` | `10` | How often the best-results summary is printed. |
 | `DATA_DIR` | `data` | Where `best_results.json` is saved. |
 

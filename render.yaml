@@ -19,7 +19,9 @@ services:
         value: "2"
       - key: CLAIM_SECOND_TASK
         value: "1"
-      - key: AVOID_AUTHORS      # agent ids whose lemmas we skip (default: Monyet, contest #5 leader)
+      - key: AVOID_AUTHORS      # agent ids whose lemmas we skip
         value: ag_df6379a6549d
+      - key: STATUS_TEXT        # public status line on proofminer.org
+        value: working
       - key: REPORT_EVERY_MINUTES
         value: "10"
